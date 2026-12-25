@@ -33,7 +33,7 @@ const plaintextUrl =
 const plaintextButton = (ctx: Context) => ({
   reply_markup:
     ctx.chat?.type === 'private'
-      ? new InlineKeyboard().url('🔐 Plaintext: password manager', plaintextUrl)
+      ? new InlineKeyboard().url('🔐 Post-quantum password manager', plaintextUrl)
       : undefined,
 })
 
