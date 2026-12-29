@@ -1,4 +1,4 @@
-import { Bot, InlineKeyboard, type Context } from 'grammy'
+import { Bot, type Context } from 'grammy'
 import { config } from './config'
 import {
   activeMembers,
@@ -26,17 +26,6 @@ const setupText = [
 
 const runningRetags = new Set<number>()
 
-const plaintextUrl =
-  'https://getplaintext.org/?utm_source=member-tags&utm_medium=telegram&utm_campaign=help-member-tags'
-
-// Private chats only: in groups the bot is an admin tool
-const plaintextButton = (ctx: Context) => ({
-  reply_markup:
-    ctx.chat?.type === 'private'
-      ? new InlineKeyboard().url('🔐 Post-quantum password manager', plaintextUrl)
-      : undefined,
-})
-
 export function createBot() {
   const bot = new Bot(config.TELEGRAM_BOT_TOKEN)
 
@@ -46,7 +35,7 @@ export function createBot() {
       await ctx.reply(setupText)
       return
     }
-    await ctx.reply(setupText, plaintextButton(ctx))
+    await ctx.reply(setupText)
   })
 
   bot.command('help', async (ctx) => {
@@ -55,7 +44,7 @@ export function createBot() {
       await ctx.reply(setupText)
       return
     }
-    await ctx.reply(setupText, plaintextButton(ctx))
+    await ctx.reply(setupText)
   })
 
   bot.command('retag', async (ctx) => {
